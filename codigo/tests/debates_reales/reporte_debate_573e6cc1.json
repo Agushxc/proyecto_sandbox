@@ -1,0 +1,429 @@
+{
+  "debate_id": "debate:573e6cc1",
+  "fecha": "2026-08-18T00:09:48.754550",
+  "prompt": "Quiero diseñar una ventana de Tkinter para mostrar estadísticas históricas de ventas de un sistema POS. Debe permitir analizar ventas por día, semana, mes y año, comparar períodos, detectar anomalías y mostrar dinero líquido disponible. La solución debe ser mantenible y consistente con el resto del POS.",
+  "rondas_ejecutadas": 8,
+  "finalizado": true,
+  "motivo_fin": "round_limit",
+  "puntos_totales": 15,
+  "puntos_por_estado": {
+    "aceptados": 13,
+    "rechazados": 0,
+    "modificados": 1,
+    "en_discusion": 0,
+    "nuevos": 1,
+    "pendientes": 0
+  },
+  "historial_rondas": [
+    {
+      "num_ronda": 1,
+      "respuestas": {
+        "chatgpt": {
+          "exito": false,
+          "error": "No se capturó la respuesta de ChatGPT dentro del tiempo límite.",
+          "texto_len": 0,
+          "posiciones": 0
+        },
+        "claude": {
+          "exito": true,
+          "error": "",
+          "texto_len": 17,
+          "posiciones": 0
+        },
+        "opencode": {
+          "exito": false,
+          "error": "No hay conversación para 'opencode' en este debate.",
+          "texto_len": 0,
+          "posiciones": 0
+        }
+      },
+      "nuevos_puntos": 0,
+      "debe_continuar": true
+    },
+    {
+      "num_ronda": 2,
+      "respuestas": {
+        "chatgpt": {
+          "exito": true,
+          "error": "",
+          "texto_len": 3134,
+          "posiciones": 5
+        },
+        "claude": {
+          "exito": true,
+          "error": "",
+          "texto_len": 17,
+          "posiciones": 0
+        },
+        "opencode": {
+          "exito": false,
+          "error": "No hay conversación para 'opencode' en este debate.",
+          "texto_len": 0,
+          "posiciones": 0
+        }
+      },
+      "nuevos_puntos": 5,
+      "debe_continuar": true
+    },
+    {
+      "num_ronda": 3,
+      "respuestas": {
+        "chatgpt": {
+          "exito": true,
+          "error": "",
+          "texto_len": 4329,
+          "posiciones": 7
+        },
+        "claude": {
+          "exito": true,
+          "error": "",
+          "texto_len": 7830,
+          "posiciones": 0
+        },
+        "opencode": {
+          "exito": false,
+          "error": "No hay conversación para 'opencode' en este debate.",
+          "texto_len": 0,
+          "posiciones": 0
+        }
+      },
+      "nuevos_puntos": 2,
+      "debe_continuar": true
+    },
+    {
+      "num_ronda": 4,
+      "respuestas": {
+        "chatgpt": {
+          "exito": true,
+          "error": "",
+          "texto_len": 5218,
+          "posiciones": 8
+        },
+        "claude": {
+          "exito": true,
+          "error": "",
+          "texto_len": 8549,
+          "posiciones": 0
+        },
+        "opencode": {
+          "exito": false,
+          "error": "No hay conversación para 'opencode' en este debate.",
+          "texto_len": 0,
+          "posiciones": 0
+        }
+      },
+      "nuevos_puntos": 2,
+      "debe_continuar": true
+    },
+    {
+      "num_ronda": 5,
+      "respuestas": {
+        "chatgpt": {
+          "exito": true,
+          "error": "",
+          "texto_len": 5313,
+          "posiciones": 9
+        },
+        "claude": {
+          "exito": true,
+          "error": "",
+          "texto_len": 7384,
+          "posiciones": 0
+        },
+        "opencode": {
+          "exito": false,
+          "error": "No hay conversación para 'opencode' en este debate.",
+          "texto_len": 0,
+          "posiciones": 0
+        }
+      },
+      "nuevos_puntos": 2,
+      "debe_continuar": true
+    },
+    {
+      "num_ronda": 6,
+      "respuestas": {
+        "chatgpt": {
+          "exito": true,
+          "error": "",
+          "texto_len": 4155,
+          "posiciones": 7
+        },
+        "claude": {
+          "exito": true,
+          "error": "",
+          "texto_len": 7141,
+          "posiciones": 0
+        },
+        "opencode": {
+          "exito": false,
+          "error": "No hay conversación para 'opencode' en este debate.",
+          "texto_len": 0,
+          "posiciones": 0
+        }
+      },
+      "nuevos_puntos": 2,
+      "debe_continuar": true
+    },
+    {
+      "num_ronda": 7,
+      "respuestas": {
+        "chatgpt": {
+          "exito": true,
+          "error": "",
+          "texto_len": 3606,
+          "posiciones": 6
+        },
+        "claude": {
+          "exito": true,
+          "error": "",
+          "texto_len": 7042,
+          "posiciones": 0
+        },
+        "opencode": {
+          "exito": false,
+          "error": "No hay conversación para 'opencode' en este debate.",
+          "texto_len": 0,
+          "posiciones": 0
+        }
+      },
+      "nuevos_puntos": 2,
+      "debe_continuar": true
+    },
+    {
+      "num_ronda": 8,
+      "respuestas": {
+        "chatgpt": {
+          "exito": true,
+          "error": "",
+          "texto_len": 2789,
+          "posiciones": 5
+        },
+        "claude": {
+          "exito": false,
+          "error": "No se capturó la respuesta de Claude dentro del tiempo límite.",
+          "texto_len": 0,
+          "posiciones": 0
+        },
+        "opencode": {
+          "exito": false,
+          "error": "No hay conversación para 'opencode' en este debate.",
+          "texto_len": 0,
+          "posiciones": 0
+        }
+      },
+      "nuevos_puntos": 0,
+      "debe_continuar": false
+    }
+  ],
+  "puntos_detalle": [
+    {
+      "id": "punto:00e298dd",
+      "titulo": "Información insuficiente de la ronda anterior",
+      "estado": "modificado",
+      "propuesto_por": "chatgpt",
+      "num_posiciones": 1,
+      "aceptado_por": [],
+      "rechazado_por": [],
+      "posiciones": {
+        "chatgpt": "modifica"
+      }
+    },
+    {
+      "id": "punto:e78ac30b",
+      "titulo": "Necesidad de separar análisis de ventas y dinero líquido",
+      "estado": "nuevo",
+      "propuesto_por": "chatgpt",
+      "num_posiciones": 1,
+      "aceptado_por": [
+        "chatgpt"
+      ],
+      "rechazado_por": [],
+      "posiciones": {
+        "chatgpt": "nuevo"
+      }
+    },
+    {
+      "id": "punto:04ef6436",
+      "titulo": "Comparación entre períodos",
+      "estado": "aceptado",
+      "propuesto_por": "chatgpt",
+      "num_posiciones": 1,
+      "aceptado_por": [
+        "chatgpt"
+      ],
+      "rechazado_por": [],
+      "posiciones": {
+        "chatgpt": "acepta"
+      }
+    },
+    {
+      "id": "punto:eb3f64f6",
+      "titulo": "Detección de anomalías",
+      "estado": "aceptado",
+      "propuesto_por": "chatgpt",
+      "num_posiciones": 1,
+      "aceptado_por": [
+        "chatgpt"
+      ],
+      "rechazado_por": [],
+      "posiciones": {
+        "chatgpt": "acepta"
+      }
+    },
+    {
+      "id": "punto:d5b535f7",
+      "titulo": "Separación entre lógica y presentación",
+      "estado": "aceptado",
+      "propuesto_por": "chatgpt",
+      "num_posiciones": 1,
+      "aceptado_por": [
+        "chatgpt"
+      ],
+      "rechazado_por": [],
+      "posiciones": {
+        "chatgpt": "acepta"
+      }
+    },
+    {
+      "id": "punto:09ac77e9",
+      "titulo": "Filtros y período seleccionado",
+      "estado": "aceptado",
+      "propuesto_por": "chatgpt",
+      "num_posiciones": 1,
+      "aceptado_por": [
+        "chatgpt"
+      ],
+      "rechazado_por": [],
+      "posiciones": {
+        "chatgpt": "acepta"
+      }
+    },
+    {
+      "id": "punto:e92442fb",
+      "titulo": "Fuente única de datos estadísticos",
+      "estado": "aceptado",
+      "propuesto_por": "chatgpt",
+      "num_posiciones": 1,
+      "aceptado_por": [
+        "chatgpt"
+      ],
+      "rechazado_por": [],
+      "posiciones": {
+        "chatgpt": "acepta"
+      }
+    },
+    {
+      "id": "punto:f9ecc3d2",
+      "titulo": "No concretar prematuramente la arquitectura de base de datos",
+      "estado": "aceptado",
+      "propuesto_por": "chatgpt",
+      "num_posiciones": 1,
+      "aceptado_por": [
+        "chatgpt"
+      ],
+      "rechazado_por": [],
+      "posiciones": {
+        "chatgpt": "acepta"
+      }
+    },
+    {
+      "id": "punto:8c976d52",
+      "titulo": "Consistencia de las métricas",
+      "estado": "aceptado",
+      "propuesto_por": "chatgpt",
+      "num_posiciones": 1,
+      "aceptado_por": [
+        "chatgpt"
+      ],
+      "rechazado_por": [],
+      "posiciones": {
+        "chatgpt": "acepta"
+      }
+    },
+    {
+      "id": "punto:cf5529cc",
+      "titulo": "Validación del rango temporal",
+      "estado": "aceptado",
+      "propuesto_por": "chatgpt",
+      "num_posiciones": 1,
+      "aceptado_por": [
+        "chatgpt"
+      ],
+      "rechazado_por": [],
+      "posiciones": {
+        "chatgpt": "acepta"
+      }
+    },
+    {
+      "id": "punto:0a116dde",
+      "titulo": "Valores sin datos",
+      "estado": "aceptado",
+      "propuesto_por": "chatgpt",
+      "num_posiciones": 1,
+      "aceptado_por": [
+        "chatgpt"
+      ],
+      "rechazado_por": [],
+      "posiciones": {
+        "chatgpt": "acepta"
+      }
+    },
+    {
+      "id": "punto:c0e9ae75",
+      "titulo": "Contrato de resultados entre análisis e interfaz",
+      "estado": "aceptado",
+      "propuesto_por": "chatgpt",
+      "num_posiciones": 1,
+      "aceptado_por": [
+        "chatgpt"
+      ],
+      "rechazado_por": [],
+      "posiciones": {
+        "chatgpt": "acepta"
+      }
+    },
+    {
+      "id": "punto:a7197d23",
+      "titulo": "Estado de carga y actualización",
+      "estado": "aceptado",
+      "propuesto_por": "chatgpt",
+      "num_posiciones": 1,
+      "aceptado_por": [
+        "chatgpt"
+      ],
+      "rechazado_por": [],
+      "posiciones": {
+        "chatgpt": "acepta"
+      }
+    },
+    {
+      "id": "punto:5a0084fe",
+      "titulo": "No imponer MVC como requisito",
+      "estado": "aceptado",
+      "propuesto_por": "chatgpt",
+      "num_posiciones": 1,
+      "aceptado_por": [
+        "chatgpt"
+      ],
+      "rechazado_por": [],
+      "posiciones": {
+        "chatgpt": "acepta"
+      }
+    },
+    {
+      "id": "punto:ba274cbc",
+      "titulo": "Criterio para finalizar el debate",
+      "estado": "aceptado",
+      "propuesto_por": "chatgpt",
+      "num_posiciones": 1,
+      "aceptado_por": [
+        "chatgpt"
+      ],
+      "rechazado_por": [],
+      "posiciones": {
+        "chatgpt": "acepta"
+      }
+    }
+  ]
+}

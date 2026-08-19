@@ -1,0 +1,5 @@
+Quiero diseñar una ventana de Tkinter para mostrar estadísticas históricas de ventas de un sistema POS. Debe permitir analizar ventas por día, semana, mes y año, comparar períodos, detectar anomalías y mostrar dinero líquido disponible. La solución debe ser mantenible y consistente con el resto del POS.
+IMPORTANTE: Responde en JSON dentro de un bloque de código markdown (```json).
+El JSON debe tener esta estructura:
+{"puntos": [{"titulo": "...", "texto": "...", "posicion": "nuevo"}], "fin_debate": false}
+Si propones algo nuevo, usá posicion: nuevo. No uses acepta/rechaza/modifica en esta ronda.

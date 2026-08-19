@@ -1,0 +1,95 @@
+{
+  "debate_id": "debate:fb98a7f5",
+  "fecha": "2026-08-18T00:30:09.011501",
+  "prompt": "Quiero diseñar una ventana de Tkinter para mostrar estadísticas históricas de ventas de un sistema POS. Debe permitir analizar ventas por día, semana, mes y año, comparar períodos, detectar anomalías y mostrar dinero líquido disponible. La solución debe ser mantenible y consistente con el resto del POS.",
+  "rondas_ejecutadas": 3,
+  "finalizado": true,
+  "motivo_fin": "no_progress",
+  "puntos_totales": 0,
+  "puntos_por_estado": {
+    "aceptados": 0,
+    "rechazados": 0,
+    "modificados": 0,
+    "en_discusion": 0,
+    "nuevos": 0,
+    "pendientes": 0
+  },
+  "historial_rondas": [
+    {
+      "num_ronda": 1,
+      "respuestas": {
+        "chatgpt": {
+          "exito": true,
+          "error": "",
+          "texto_len": 2379,
+          "posiciones": 0
+        },
+        "claude": {
+          "exito": false,
+          "error": "No se encontró el campo de entrada de Claude.",
+          "texto_len": 0,
+          "posiciones": 0
+        },
+        "opencode": {
+          "exito": false,
+          "error": "No hay conversación para 'opencode' en este debate.",
+          "texto_len": 0,
+          "posiciones": 0
+        }
+      },
+      "nuevos_puntos": 0,
+      "debe_continuar": true
+    },
+    {
+      "num_ronda": 2,
+      "respuestas": {
+        "chatgpt": {
+          "exito": true,
+          "error": "",
+          "texto_len": 2762,
+          "posiciones": 0
+        },
+        "claude": {
+          "exito": false,
+          "error": "No se encontró el campo de entrada de Claude.",
+          "texto_len": 0,
+          "posiciones": 0
+        },
+        "opencode": {
+          "exito": false,
+          "error": "No hay conversación para 'opencode' en este debate.",
+          "texto_len": 0,
+          "posiciones": 0
+        }
+      },
+      "nuevos_puntos": 0,
+      "debe_continuar": true
+    },
+    {
+      "num_ronda": 3,
+      "respuestas": {
+        "chatgpt": {
+          "exito": true,
+          "error": "",
+          "texto_len": 2762,
+          "posiciones": 0
+        },
+        "claude": {
+          "exito": false,
+          "error": "No se encontró el campo de entrada de Claude.",
+          "texto_len": 0,
+          "posiciones": 0
+        },
+        "opencode": {
+          "exito": false,
+          "error": "No hay conversación para 'opencode' en este debate.",
+          "texto_len": 0,
+          "posiciones": 0
+        }
+      },
+      "nuevos_puntos": 0,
+      "debe_continuar": false
+    }
+  ],
+  "puntos_detalle": []
+}
