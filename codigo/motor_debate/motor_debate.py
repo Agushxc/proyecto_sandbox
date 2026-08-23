@@ -107,6 +107,7 @@ class MotorDebate:
         )
         self._debates: dict[str, DebateEstado] = {}
         self._debates_orquestador: dict[str, Debate] = {}
+        self._permitir_fin_ronda_1: set[str] = set()
 
     def crear_debate(self, prompt_inicial: str) -> Optional[str]:
         """Crea un nuevo debate y retorna su ID.
@@ -163,21 +164,29 @@ class MotorDebate:
         ]
 
         if num == 1:
-            prompt = self._constructor.construir_ronda_1(estado.prompt_inicial)
+            prompt_unico = self._constructor.construir_ronda_1(estado.prompt_inicial)
+            resultados = self._orquestador.enviar_a_todas(debate_orq, prompt_unico)
+            prompts_por_ia = {ia: prompt_unico for ia in resultados}
         else:
             historial = self._construir_historial_posiciones(estado)
             respuestas_ronda_ant = self._obtener_respuestas_anteriores(estado)
-            prompt = self._constructor.construir_ronda_n(
-                prompt_inicial=estado.prompt_inicial,
-                num_ronda=num,
-                puntos_resueltos=puntos_resueltos,
-                posiciones_actuales=self._posiciones_a_dict(puntos),
-                puntos_pendientes=puntos_pendientes,
-                respuestas_anteriores=respuestas_ronda_ant,
-                historial_posiciones=historial,
-            )
-
-        resultados = self._orquestador.enviar_a_todas(debate_orq, prompt)
+            resultados = {}
+            prompts_por_ia = {}
+            for ia_nombre in debate_orq.conversaciones:
+                prompt_ia = self._constructor.construir_ronda_n(
+                    prompt_inicial=estado.prompt_inicial,
+                    num_ronda=num,
+                    puntos_resueltos=puntos_resueltos,
+                    posiciones_actuales=self._posiciones_a_dict(puntos),
+                    puntos_pendientes=puntos_pendientes,
+                    respuestas_anteriores=respuestas_ronda_ant,
+                    historial_posiciones=historial,
+                    ia_actual=ia_nombre,
+                )
+                prompts_por_ia[ia_nombre] = prompt_ia
+                resultados[ia_nombre] = self._orquestador.enviar(
+                    ia_nombre, prompt_ia, debate=debate_orq
+                )
 
         respuestas_ronda: dict[str, RespuestaRonda] = {}
         max_reintentos = 2
@@ -187,7 +196,7 @@ class MotorDebate:
                 if parsed.es_eco and max_reintentos > 0:
                     logger.warning(f"{ia}: eco del prompt detectado, reintentando...")
                     resp_retry = self._orquestador.enviar(
-                        ia, prompt, debate=debate_orq
+                        ia, prompts_por_ia[ia], debate=debate_orq
                     )
                     if resp_retry.exito:
                         parsed = self._parser.parsear(ia, resp_retry.texto, num)
@@ -238,7 +247,8 @@ class MotorDebate:
         resultado_fin = self._evaluador.evaluar(puntos, num, round_result)
 
         if num == 1 and len(puntos) > 0:
-            resultado_fin.debe_terminar = False
+            if debate_id not in self._permitir_fin_ronda_1:
+                resultado_fin.debe_terminar = False
 
         evento = RondaEvento(
             num_ronda=num,
@@ -254,6 +264,7 @@ class MotorDebate:
             estado.finalizado = True
             estado.motivo_fin = resultado_fin.motivo.value
             estado.resumen_final = self._generar_resumen(estado, puntos)
+            self._permitir_fin_ronda_1.discard(debate_id)
             logger.info(f"Debate finalizado: {resultado_fin.motivo.value}")
 
         logger.info(
@@ -499,12 +510,21 @@ class MotorDebate:
         self, estado: DebateEstado
     ) -> dict:
         """Construye el historial de posiciones por punto."""
-        historial = {}
+        titulo_a_id = {p["titulo"]: p["id"] for p in estado.puntos if "titulo" in p and "id" in p}
+        historial: dict[str, list] = {}
         for ronda_data in estado.rondas:
             ia = ronda_data.get("ia", "")
             ronda_num = ronda_data.get("ronda", 0)
             for pos_data in ronda_data.get("posiciones", []):
-                pass
+                titulo = pos_data.get("titulo", "")
+                punto_id = titulo_a_id.get(titulo)
+                if not punto_id:
+                    continue
+                historial.setdefault(punto_id, []).append({
+                    "ia": ia,
+                    "ronda": ronda_num,
+                    "posicion": pos_data.get("posicion", ""),
+                })
         return historial
 
     def _obtener_respuestas_anteriores(
@@ -537,6 +557,24 @@ class MotorDebate:
                 for ia, pos in punto.posiciones.items()
             }
         return result
+
+    def generar_especificacion(
+        self, debate_id: str
+    ) -> Optional["Especificacion"]:
+        """Genera la especificacion de implementacion desde un debate terminado.
+
+        Returns:
+            Especificacion con la clasificacion de puntos y prompt
+            de implementacion, o None si el debate no existe.
+        """
+        from .especificacion import GeneradorDeEspecificacion
+
+        estado = self._debates.get(debate_id)
+        if estado is None:
+            return None
+
+        gen = GeneradorDeEspecificacion()
+        return gen.generar(debate_id, estado)
 
     def _generar_resumen(
         self, estado: DebateEstado, puntos: list[PuntoDebate]
